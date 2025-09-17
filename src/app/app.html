@@ -1,0 +1,70 @@
+<div class="aircraft-crew-container">
+  <header class="header">
+    <h1>Aircraft Crew 3D - Lip Sync Animation Platform</h1>
+    <p>Voice-activated instruction system with 3D crew avatar</p>
+  </header>
+
+  <div class="main-interface">
+    <!-- Voice Input Section -->
+    <div class="voice-section">
+      <h2>Voice Command Input</h2>
+      <div class="voice-controls">
+        <button 
+          class="voice-btn" 
+          [class.listening]="isListening()"
+          (click)="toggleVoiceRecognition()">
+          {{isListening() ? 'Stop Listening' : 'Start Voice Recognition'}}
+        </button>
+        <p class="voice-status">{{voiceStatus()}}</p>
+        <p class="last-command" *ngIf="lastCommand()">Last Command: "{{lastCommand()}}"</p>
+      </div>
+
+      <!-- Manual Command Buttons -->
+      <div class="quick-commands">
+        <h3>Quick Commands</h3>
+        <button 
+          class="command-btn" 
+          *ngFor="let cmd of availableCommands" 
+          (click)="executeCommand(cmd.keyword)">
+          {{cmd.label}}
+        </button>
+      </div>
+    </div>
+
+    <!-- 3D Avatar Section -->
+    <div class="avatar-section">
+      <h2>3D Crew Avatar</h2>
+      <div class="avatar-container" #avatarContainer>
+        <canvas #threeCanvas class="three-canvas"></canvas>
+        <div class="avatar-controls">
+          <button (click)="resetAvatar()">Reset Avatar</button>
+          <div class="audio-controls" *ngIf="currentAudio()">
+            <p>Playing: {{currentInstruction()}}</p>
+            <button (click)="stopAudio()">Stop Audio</button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Instruction Display -->
+    <div class="instruction-section">
+      <h2>Current Instruction</h2>
+      <div class="instruction-display">
+        <p class="instruction-text">{{currentInstruction() || 'Waiting for voice command...'}}</p>
+        <div class="audio-visualization" *ngIf="currentAudio()">
+          <canvas #audioCanvas class="audio-canvas"></canvas>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Log Section -->
+  <div class="log-section">
+    <h3>Activity Log</h3>
+    <div class="log-container">
+      <div class="log-entry" *ngFor="let entry of activityLog(); trackBy: trackByIndex">
+        <span class="timestamp">{{entry.timestamp | date:'HH:mm:ss'}}</span>
+        <span class="action">{{entry.action}}</span>
+      </div>
+    </div>
+</div>
